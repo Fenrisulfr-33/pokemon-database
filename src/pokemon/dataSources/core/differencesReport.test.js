@@ -1,18 +1,20 @@
 import { readDecisions, renderDifferencesReport } from "./differencesReport.js";
 
+const SOURCE = { sourceName: "testSource", sourceLabel: "Test Source" };
 const FIELD = {
     fieldName: "pokedexEntries",
     kindDescriptions: { wording: "Words differ.", punctuation: "Spacing." },
 };
 
-function difference(id, kind, ours, bulbapedia) {
+function difference(id, kind, ours, theirs) {
     return { id, pokemon: "Testmon", gameKey: id.split("/")[1], kind, ours,
-        bulbapedia, note: null };
+        theirs, note: null };
 }
 
 function render(differences, decisions = new Map()) {
-    return renderDifferencesReport({ field: FIELD, differences, decisions,
-        checkedCount: 1, notFound: [], date: "2026-11-24" });
+    return renderDifferencesReport({ source: SOURCE, field: FIELD,
+        differences, decisions, checkedCount: 1, notFound: [],
+        date: "2026-11-24" });
 }
 
 describe("renderDifferencesReport", () => {
@@ -23,6 +25,21 @@ describe("renderDifferencesReport", () => {
         ]);
         const punctuationSection = markdown.split("## Spacing")[1];
         expect(punctuationSection).toContain("`1-a/sw`");
+    });
+
+    test("names the source in the header and the commands", () => {
+        const markdown = render([difference("1-a/rb", "wording", "x", "y")]);
+        expect(markdown).toContain("| Ours | Test Source | Decision |");
+        expect(markdown).toContain(
+            "npm run data:apply -- testSource pokedexEntries");
+    });
+
+    test("uses the field's key label for the key column", () => {
+        const markdown = renderDifferencesReport({ source: SOURCE,
+            field: { ...FIELD, keyLabel: "Stat" }, decisions: new Map(),
+            differences: [difference("1-a/hp", "mismatch", "1", "2")],
+            checkedCount: 1, notFound: [], date: "2026-11-24" });
+        expect(markdown).toContain("| Pokemon | Stat | Kind |");
     });
 
     test("escapes pipes inside entry text", () => {

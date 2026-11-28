@@ -40,8 +40,10 @@
     "form-tabs:validate": "node src/pokemon/formTabs/validation.mjs",
     "forms:fetch": "node src/pokemon/pokeApi/buildForms.mjs && node src/pokemon/pokeApi/formEntries/fetchFormDetails.js &&node src/pokemon/pokeApi/formEntries/fetchCosmeticForms.js",
     "forms:build": "node src/pokemon/pokeApi/formEntries/buildFormEntries.js",
-    "bulbapedia:check": "node src/pokemon/webscraping/bulbapedia/checkBulbapedia.js",
-    "bulbapedia:apply": "node src/pokemon/webscraping/bulbapedia/applyBulbapediaDifferences.js"
+    "data:check": "node src/pokemon/dataSources/checkData.js",
+    "data:apply": "node src/pokemon/dataSources/applyData.js",
+    "bulbapedia:check": "node src/pokemon/dataSources/checkData.js bulbapedia",
+    "bulbapedia:apply": "node src/pokemon/dataSources/applyData.js bulbapedia"
   },
   "repository": {
     "type": "git",

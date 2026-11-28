@@ -69,13 +69,13 @@ describe("findPokedexEntryDifferences", () => {
             { rb: "BITES POKéMON SOFTLY." }, ...matchingEntries.slice(1),
         ]);
         expect(difference).toMatchObject({ id: "1-testmon/rb",
-            kind: "wording", bulbapedia: "BITES POKéMON HARD." });
+            kind: "wording", theirs: "BITES POKéMON HARD." });
     });
 
     test("reports a missing game with a combined key", () => {
         const [difference] = differencesFor(matchingEntries.slice(1));
         expect(difference).toMatchObject({ gameKey: "rb", kind: "missing",
-            bulbapedia: "Bites Pokémon hard." });
+            theirs: "Bites Pokémon hard." });
     });
 
     test("reports another form's text as kind form", () => {
@@ -111,9 +111,9 @@ const FILE_TEXT = [
     "}",
 ].join("\r\n");
 
-function apply(kind, gameKey, ours, bulbapedia) {
+function apply(kind, gameKey, ours, theirs) {
     return applyPokedexEntryDifference(FILE_TEXT,
-        { id: `x/${gameKey}`, kind, gameKey, ours, bulbapedia });
+        { id: `x/${gameKey}`, kind, gameKey, ours, theirs });
 }
 
 describe("applyPokedexEntryDifference", () => {
@@ -147,7 +147,7 @@ describe("applyPokedexEntryDifference", () => {
     test("fills an empty pokedexEntries list", () => {
         const newText = applyPokedexEntryDifference(
             "{\n    \"pokedexEntries\": []\n}",
-            { id: "x/rb", kind: "missing", gameKey: "rb", bulbapedia: "A." });
+            { id: "x/rb", kind: "missing", gameKey: "rb", theirs: "A." });
         expect(JSON.parse(newText)).toEqual({ pokedexEntries: [{ rb: "A." }] });
     });
 

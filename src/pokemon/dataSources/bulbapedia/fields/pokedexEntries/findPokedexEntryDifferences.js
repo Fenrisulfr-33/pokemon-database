@@ -15,7 +15,7 @@ function listOurEntries(record) {
 function describeSplit(ourText, games, closestTexts) {
     const gameTexts = games.map((gameKey, index) =>
         `${gameKey}: ${closestTexts[index]}`);
-    return { kind: "split", ours: ourText, bulbapedia: gameTexts.join(" / ") };
+    return { kind: "split", ours: ourText, theirs: gameTexts.join(" / ") };
 }
 
 function describeChange(ourText, mismatchedVariants, closestText) {
@@ -24,7 +24,7 @@ function describeChange(ourText, mismatchedVariants, closestText) {
     return {
         kind: punctuationOnly ? "punctuation" : "wording",
         ours: ourText,
-        bulbapedia: mergeIntoOurStyle(ourText, closestText),
+        theirs: mergeIntoOurStyle(ourText, closestText),
     };
 }
 
@@ -45,7 +45,7 @@ function describeExtra(gameKey, ourText, otherForms) {
         otherForms);
     const note = formLabel ? `Matches Bulbapedia's "${formLabel}" entry`
         : null;
-    return { gameKey, kind: "extra", ours: ourText, bulbapedia: null, note };
+    return { gameKey, kind: "extra", ours: ourText, theirs: null, note };
 }
 
 function describeOtherForm(formLabel, baseLabel) {
@@ -101,7 +101,7 @@ function findMissingEntries(bulbapediaEntries, coveredGames) {
     }
     return combineGameTexts(missingTexts, isSameText)
         .map(([gameKey, text]) =>
-            ({ gameKey, kind: "missing", ours: null, bulbapedia: text }));
+            ({ gameKey, kind: "missing", ours: null, theirs: text }));
 }
 
 /**
@@ -111,7 +111,7 @@ function findMissingEntries(bulbapediaEntries, coveredGames) {
  * @param {string} fileName - e.g. `6-charizard.json`
  * @param {string} wikitext - the Bulbapedia species page
  * @returns {Array<Object>} differences, each with id, file, pokemon,
- *   gameKey, kind, ours, bulbapedia, canApply and an optional note
+ *   gameKey, kind, ours, theirs, canApply and an optional note
  */
 export function findPokedexEntryDifferences(record, fileName, wikitext) {
     const bulbapedia = parsePokedexEntries(wikitext);

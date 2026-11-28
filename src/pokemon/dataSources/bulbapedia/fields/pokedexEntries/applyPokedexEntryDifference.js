@@ -17,7 +17,7 @@ function replaceEntryText(fileText, difference) {
         throw new Error(`${difference.id}: current text not found once`);
     }
     return fileText.replace(oldEntry, () =>
-        encodeEntry(difference.gameKey, difference.bulbapedia));
+        encodeEntry(difference.gameKey, difference.theirs));
 }
 
 function isEntryLine(line) {
@@ -83,7 +83,7 @@ function insertEntryLine(lines, insertIndex, newLine) {
 function addEntry(fileText, difference) {
     const newlineStyle = fileText.includes("\r\n") ? "\r\n" : "\n";
     const newLine = `${ENTRY_INDENT}{ ${encodeEntry(difference.gameKey,
-        difference.bulbapedia)} }`;
+        difference.theirs)} }`;
     if (fileText.includes("\"pokedexEntries\": []")) {
         return fillEmptyEntries(fileText, newLine, newlineStyle);
     }

@@ -41,10 +41,14 @@ website lives in a separate repo).
 	- `npm run pokedex:lock -- <field>`
 - Rebuild growth-rate `pokemon` arrays:
 	- `npm run growth-rate:update-pokemon`
-- Check against Bulbapedia (writes `<entity>/differences.md`, never
-  edits data; see the `bulbapedia` skill):
-	- `npm run bulbapedia:check -- pokedexEntries`
-	- `npm run bulbapedia:apply -- pokedexEntries` (rows marked `accept`)
+- Check against an outside source (writes
+  `<entity>/differences.<source>.md`, never edits data; see the
+  `pokemon-data-sources` skill):
+	- `npm run data:check -- bulbapedia pokedexEntries`
+	- `npm run data:apply -- bulbapedia pokedexEntries` (rows marked
+	  `accept`)
+	- `bulbapedia:check` / `bulbapedia:apply` are shortcuts for the
+	  `bulbapedia` source
 - Upload: 
 	- `npm run upsert:<abilities|moves|learnsets|pokemon|evolutions|growth-rate|egg-group|all>`
 

@@ -74,9 +74,9 @@ some line-ending hyphens may belong to the text.
 ## Pokedex entries that differ from Bulbapedia
 
 Base pokemon `pokedexEntries` were checked against Bulbapedia on
-2026-11-24 and fixed to match. Run `npm run bulbapedia:check --
+2026-11-24 and fixed to match. Run `npm run data:check -- bulbapedia
 pokedexEntries` to re-check; open differences are in
-`src/pokemon/pokedex/differences.md`. Still open:
+`src/pokemon/pokedex/differences.bulbapedia.md`. Still open:
 
 - `386-deoxys` `fr`, `lg`, `em` are the Attack, Defense and Speed
   Forme entries, and `901-ursaluna` `sc`, `vi` are the Bloodmoon

@@ -1,9 +1,6 @@
 import fs from "fs";
 
-const TABLE_HEADER = [
-    "| ID | Pokemon | Game | Kind | Ours | Bulbapedia | Decision |",
-    "| --- | --- | --- | --- | --- | --- | --- |",
-];
+const TABLE_DIVIDER = "| --- | --- | --- | --- | --- | --- | --- |";
 const DECISIONS = new Set(["accept", "reject"]);
 const UNESCAPED_PIPE = /(?<!\\)\|/;
 
@@ -13,10 +10,10 @@ function escapeCell(text) {
 
 function withNote(difference) {
     if (!difference.note) {
-        return difference.bulbapedia;
+        return difference.theirs;
     }
     const noteText = `*${difference.note}*`;
-    return difference.bulbapedia ? `${noteText}: ${difference.bulbapedia}`
+    return difference.theirs ? `${noteText}: ${difference.theirs}`
         : noteText;
 }
 
@@ -30,26 +27,33 @@ function renderRow(difference, decisions) {
     return `| ${cells.map(escapeCell).join(" | ")} |`;
 }
 
-function renderTable(title, differences, decisions) {
+function renderTableHeader(source, field) {
+    const keyLabel = field.keyLabel ?? "Game";
+    return [`| ID | Pokemon | ${keyLabel} | Kind | Ours`
+        + ` | ${source.sourceLabel} | Decision |`, TABLE_DIVIDER];
+}
+
+function renderTable(title, differences, { source, field, decisions }) {
     const heading = `## ${title} (${differences.length})`;
     if (differences.length === 0) {
         return [heading, "", "None."];
     }
     const rows = differences.map((difference) =>
         renderRow(difference, decisions));
-    return [heading, "", ...TABLE_HEADER, ...rows];
+    return [heading, "", ...renderTableHeader(source, field), ...rows];
 }
 
-function renderIntroduction(field, checkedCount, date) {
-    const command = `npm run bulbapedia:check -- ${field.fieldName}`;
+function renderIntroduction(source, field, checkedCount, date) {
+    const target = `${source.sourceName} ${field.fieldName}`;
     return [
-        `# Bulbapedia differences: \`${field.fieldName}\``,
+        `# ${source.sourceLabel} differences: \`${field.fieldName}\``,
         "",
-        `Checked ${checkedCount} files against Bulbapedia on ${date}`,
-        `(\`${command}\`). Nothing here has been applied yet.`,
+        `Checked ${checkedCount} files against ${source.sourceLabel}`,
+        `on ${date} (\`npm run data:check -- ${target}\`).`,
+        "Nothing here has been applied yet.",
         "",
         "Set **Decision** to `accept` or `reject`, then run",
-        `\`npm run bulbapedia:apply -- ${field.fieldName}\` to apply the`,
+        `\`npm run data:apply -- ${target}\` to apply the`,
         "accepted rows. Decisions are kept when the check is re-run.",
         "",
         "| Kind | Meaning |",
@@ -59,35 +63,35 @@ function renderIntroduction(field, checkedCount, date) {
     ];
 }
 
-function renderNotFound(notFound) {
+function renderNotFound(source, notFound) {
     if (notFound.length === 0) {
         return [];
     }
-    return ["", "## Bulbapedia pages not found", "",
+    return ["", `## Not found on ${source.sourceLabel}`, "",
         ...notFound.map((fileName) => `- \`${fileName}\``)];
 }
 
 /**
  * Builds differences.md. Punctuation-only differences get their own
  * table so the main table holds real wording and data changes.
- * @param {Object} report - field, differences, decisions (id → decision),
- *   checkedCount, notFound and date
+ * @param {Object} report - source, field, differences, decisions
+ *   (id → decision), checkedCount, notFound and date
  * @returns {string}
  */
 export function renderDifferencesReport(report) {
-    const { field, differences, decisions, checkedCount, notFound, date }
+    const { source, field, differences, checkedCount, notFound, date }
         = report;
     const isPunctuation = (difference) => difference.kind === "punctuation";
     return [
-        ...renderIntroduction(field, checkedCount, date),
+        ...renderIntroduction(source, field, checkedCount, date),
         "",
         ...renderTable("Differences",
             differences.filter((difference) => !isPunctuation(difference)),
-            decisions),
+            report),
         "",
         ...renderTable("Spacing and punctuation",
-            differences.filter(isPunctuation), decisions),
-        ...renderNotFound(notFound),
+            differences.filter(isPunctuation), report),
+        ...renderNotFound(source, notFound),
         "",
     ].join("\n");
 }

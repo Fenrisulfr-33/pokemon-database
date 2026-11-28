@@ -8,7 +8,8 @@ import { findPokedexEntryDifferences } from "./findPokedexEntryDifferences.js";
 export const pokedexEntriesField = Object.freeze({
     fieldName: "pokedexEntries",
     entriesDir: POKEDEX_ENTRIES_DIR,
-    reportPath: path.join(POKEDEX_ENTRIES_DIR, "..", "differences.md"),
+    reportPath: path.join(POKEDEX_ENTRIES_DIR, "..",
+        "differences.bulbapedia.md"),
     locksPath: path.join(POKEDEX_ENTRIES_DIR, "..", "locks", "locks.json"),
     validateCommand: "npm run pokedex:validate",
     kindDescriptions: Object.freeze({
