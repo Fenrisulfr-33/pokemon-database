@@ -87,7 +87,7 @@ pokedexEntries` to re-check; open differences are in
 
 ## Failing tests
 
-6 of 22 test suites fail (`npm test`):
+5 of 22 test suites fail (`npm test`):
 
 - `pokedex-numbers/pokedex-numbers.test.js` has no tests yet, so Jest
   fails the suite ("Your test suite must contain at least one test").
@@ -123,11 +123,6 @@ pokedexEntries` to re-check; open differences are in
     pikachu, 9 totem, 2 regional). Some forms belong in chains and some
     may not; not decided yet.
 
-## Hyphenated English names
-
-`name.english` is hyphenated for 984–995 and 1005–1006 (`Great-Tusk`,
-`Iron-Valiant`). The games use spaces.
-
 ## Abilities with no pokemon
 
 Embody Aspect (301–304) has empty `pokemonWithAbility` lists. The
@@ -137,10 +132,7 @@ The Embody Aspect entries were split from one PokeAPI entry. Only their
 English `effect` and `ttm` flavor text name the mask and stat; the
 French and Japanese flavor text is still the shared generic text.
 
-## Pokedex entries filed under the wrong form
-
-`forms/paldean/128.03-paldea-aqua-breed-tauros.json` has its
-`pokedexEntries` under "Blaze Breed".## Form files (`src/pokemon/forms`)
+## Form files (`src/pokemon/forms`)
 
 Rebuilt from PokeAPI on 2026-11-12. Problems found:
 
