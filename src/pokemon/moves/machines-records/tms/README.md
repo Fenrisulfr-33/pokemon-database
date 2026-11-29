@@ -16,6 +16,12 @@ Technical machines are moves that can be given to a pokemon if they are able to 
 `node src/pokemon/webscraping/scrapeTms.js [games...]`. Only `sv` has a
 `craft` key. The other files were converted from
 `technical-machines/tms.js`. Sword/Shield TMs start at `_id` 0.
+
+Scraping `swsh` also writes `../trs/swsh.json`, the Sword/Shield TRs, in
+the same format except the move id is under `record`.
+
+`../hms/` holds the HMs in the same format as the TMs, converted from
+the old `hidden-machines/hms.js`. Games from `sm` on have no HMs.
 Files are named after the learnset game keys they cover (`rb-ye`,
 `dp-pt`).
 

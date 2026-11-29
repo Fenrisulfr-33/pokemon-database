@@ -33,7 +33,9 @@ TM207 Temper Flare (915) or TM224 Curse (174); PokeAPI has all four.
 ## TM lists in `moves/machines-records/tms`
 
 The files converted from `technical-machines/tms.js` have
-`location: []` for every TM. In `za.json`, 118 of 160 TMs have
+`location: []` for every TM, and every HM in `hms/` has
+`location: []`. pokemondb's HM pages only show which pokemon can
+learn each HM, not where to find it. In `za.json`, 118 of 160 TMs have
 `location: []` because pokemondb lists none for them.
 
 ## TM locations for Indigo Disk

@@ -13,9 +13,13 @@ const PAGE_SLUGS_BY_GAME = {
     za: "legends-z-a",
 };
 const GAMES_WITH_CRAFTING = ["sv"];
+const GAMES_WITH_TRS = ["swsh"];
 const CRAFT_PREFIX = "(TM Machine: ";
 const TMS_DIR = fileURLToPath(
     new URL("../moves/machines-records/tms/", import.meta.url)
+);
+const TRS_DIR = fileURLToPath(
+    new URL("../moves/machines-records/trs/", import.meta.url)
 );
 
 function buildMoveIdsByKey() {
@@ -90,6 +94,26 @@ function parseTmRow($, row, moveIdsByKey, hasCrafting) {
     return tm;
 }
 
+function parseTrRow($, row, moveIdsByKey) {
+    return {
+        _id: Number($(row).find(".cell-num").first().text()),
+        record: findMoveId(readMoveKey($, row), moveIdsByKey),
+        location: readSourceLines($, row),
+    };
+}
+
+function writeRecords(outputFile, records) {
+    fs.writeFileSync(outputFile, `${JSON.stringify(records, null, 4)}\n`);
+    console.log(`Wrote ${records.length} entries to ${outputFile}`);
+}
+
+function scrapeTrs($, game, moveIdsByKey) {
+    const trs = $(".data-table").eq(1).find("tbody tr")
+        .map((_, row) => parseTrRow($, row, moveIdsByKey))
+        .get();
+    writeRecords(path.join(TRS_DIR, `${game}.json`), trs);
+}
+
 async function scrapeGameTms(game, moveIdsByKey) {
     const pageUrl = `https://pokemondb.net/${PAGE_SLUGS_BY_GAME[game]}/tms`;
     const response = await axios.get(pageUrl);
@@ -98,9 +122,10 @@ async function scrapeGameTms(game, moveIdsByKey) {
     const tms = $(".data-table").first().find("tbody tr")
         .map((_, row) => parseTmRow($, row, moveIdsByKey, hasCrafting))
         .get();
-    const outputFile = path.join(TMS_DIR, `${game}.json`);
-    fs.writeFileSync(outputFile, `${JSON.stringify(tms, null, 4)}\n`);
-    console.log(`Wrote ${tms.length} TMs to ${outputFile}`);
+    writeRecords(path.join(TMS_DIR, `${game}.json`), tms);
+    if (GAMES_WITH_TRS.includes(game)) {
+        scrapeTrs($, game, moveIdsByKey);
+    }
 }
 
 function readRequestedGames() {
