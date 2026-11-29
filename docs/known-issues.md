@@ -30,6 +30,20 @@ Some base `sv` learnsets are missing TM172 and up (Indigo Disk). For
 example Growlithe (58) has no TM172 Roar (46), TM204 Double-Edge (38),
 TM207 Temper Flare (915) or TM224 Curse (174); PokeAPI has all four.
 
+## TM lists in `moves/machines-records/tms`
+
+The files converted from `technical-machines/tms.js` have
+`location: []` for every TM. In `za.json`, 118 of 160 TMs have
+`location: []` because pokemondb lists none for them.
+
+## TM locations for Indigo Disk
+
+`moves/machines-records/tms/sv.json` comes from pokemondb
+(`src/pokemon/webscraping/scrapeTms.js`). TM172–229 have
+`location: []` and `craft: null` because pokemondb lists neither for
+them. TM041's Gothita Eyelash has `quantity: null`; pokemondb gives no
+number.
+
 ## Hisuian forms in Legends Z-A
 
 PokeAPI has `legends-za` moves for Hisuian Qwilfish, Sliggoo, Goodra
