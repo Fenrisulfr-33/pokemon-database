@@ -95,8 +95,15 @@ function battleFields(found, abilityIds) {
             height: found.pokeApiForm.height,
             weight: found.pokeApiForm.weight,
         },
-        evs: buildEvs(found.pokeApiForm),
+        evs: evsFor(found),
     };
+}
+
+/** Megas and other forms PokeAPI has no evs for yield their base's. */
+function evsFor(found) {
+    const pokeApiEvs = buildEvs(found.pokeApiForm);
+    const hasPokeApiEvs = Object.keys(pokeApiEvs).length > 0;
+    return hasPokeApiEvs ? pokeApiEvs : found.baseEntry.evs;
 }
 
 function buildFormDocument(details, found, identity, sources) {

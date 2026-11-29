@@ -123,7 +123,18 @@ The scripts are in `src/pokemon/pokeApi/formEntries/`.
 Edits to species fields and `pokedexEntries` in these files are kept,
 because the current file is read first. Edits to battle fields (`type`,
 `abilities`, `baseStats`, `info`, `evs`) are replaced by PokeAPI's.
+When PokeAPI has no evs for a form (most Legends Z-A megas), the build
+uses the base pokemon's, since megas yield the same evs as their base.
 
 Moves aren't stored here. PokeAPI's form moves are already limited to the
 form's own games (Mega Venusaur's start at X/Y), so they can go into
 `learnsets` as they are.
+
+### Tests
+
+`forms.test.js` checks gender and file names in every folder except
+`needs-pokemon-file/`. Every form outside `cosmetic/` also has to pass
+the same rules as `pokedex/pokedex.test.js` (evs, type, abilities,
+required data, entries by game, evolution). Visual forms are merged
+with their base pokemon first, the way they'll be uploaded
+(`formEntries.mjs`). Current failures are in `docs/known-issues.md`.

@@ -87,7 +87,7 @@ pokedexEntries` to re-check; open differences are in
 
 ## Failing tests
 
-5 of 18 test suites fail (`npm test`):
+6 of 22 test suites fail (`npm test`):
 
 - `pokedex-numbers/pokedex-numbers.test.js` has no tests yet, so Jest
   fails the suite ("Your test suite must contain at least one test").
@@ -106,6 +106,25 @@ pokedexEntries` to re-check; open differences are in
   which doesn't exist.
 - `pokedex/dexes/dexes.test.js`: `ULTRA_SUN_ULTRA_MOON_MELEMELE` has
   149 entries instead of 150.
+
+- `forms/forms.test.js`, 10 of 39 tests. They run the pokedex rules on
+  every non-cosmetic form (visual forms merged with their base):
+  - 1 to 3 abilities: the 9 megas listed under "No abilities" below.
+  - pokedexEntries is not empty: 136 forms (65 megas, 44 alternate, 11
+    totem, 7 pikachu, 5 rotom, 2 gigantamax, 2 primal). See "Empty
+    `pokedexEntries`" below.
+  - species, catchRate, baseFriendship and eggCycles are empty on
+    Female Basculegion (902.01) and Therian Enamorus (905.01).
+  - nameOrigin is empty on 11 forms: Ogerpon (1017.01–1017.03),
+    Terapagos (1024.01, 1024.02), Urshifu (892.01, 892.03), Calyrex
+    (898.01, 898.02), 902.01 and 905.01.
+  - nameOrigin meanings are blank on 876.01 and 890.01.
+  - learnset games without an entry or acquisition: 54 forms, mostly
+    megas (48) whose `pokedexEntries` are empty.
+  - form is in its evolution chain: 149 forms aren't in the chain their
+    `evolution` points to (69 megas, 33 gigantamax, 21 alternate, 15
+    pikachu, 9 totem, 2 regional). Some forms belong in chains and some
+    may not; not decided yet.
 
 ## Hyphenated English names
 
@@ -168,3 +187,7 @@ Added 2026-11-12 (`forms/cosmetic/`, 227 files). Not fixed:
   are visual files for forms that don't exist: Minior has one Meteor
   Form (the base, 774) and seven Core colours (774.07–774.13). The
   colour files come from PokeAPI and aren't in the Minior form tab.
+
+## Abilities
+
+Right now our abilities don't match bulbapedia in amount, and order. Need to cross reference serebii, and pokeApi again to see if two of those sources match up.
