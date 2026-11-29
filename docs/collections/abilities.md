@@ -1,9 +1,16 @@
 # abilities
 
 One document per ability. Source:
-`src/pokemon/abilities/entries/{_id}-{key}.json` (314 files), built from
+`src/pokemon/abilities/entries/{_id}-{key}.json` (317 files), built from
 PokeAPI by `src/pokemon/pokeApi/abilities/getAbilities.js`.
-Schema: `src/pokemon/abilities/schema.json`. `_id` is the PokeAPI id.
+Schema: `src/pokemon/abilities/schema.json`.
+
+`_id` is the in-game ability id, as numbered on Bulbapedia's
+[Ability](https://bulbapedia.bulbagarden.net/wiki/Ability) list. It
+matches PokeAPI's id up to 298 only. Ids 314 and 317 are unused. As One
+(266, 267) and Embody Aspect (301–304, one per Ogerpon mask) have one
+id per form, so their keys add the form: `as-one-glastrier`,
+`embody-aspect-teal`.
 
 ## Relations
 
@@ -23,7 +30,7 @@ An ability no pokemon has gets the field only once a pokemon uses it.
 
 | Field                | Type   | Notes                                       |
 | -------------------- | ------ | ------------------------------------------- |
-| `_id`                | number | PokeAPI ability id                          |
+| `_id`                | number | in-game ability id                          |
 | `key`                | string | slug, e.g. `stench`                         |
 | `name`               | object | `{language: name}`, `english` required      |
 | `generation`         | number | generation introduced                       |

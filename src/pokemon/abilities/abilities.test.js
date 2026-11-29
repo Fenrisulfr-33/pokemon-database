@@ -16,6 +16,11 @@ import schema from "./schema.json" with { type: "json" };
 
 const TEXT_BY_GAME_FIELDS = ["flavorText", "effectChanges"];
 
+// The games give As One and Embody Aspect one id per form.
+const SHARED_NAME_IDS = new Set([266, 267, 301, 302, 303, 304]);
+// In-game ids Bulbapedia lists no ability for.
+const UNUSED_IDS = [314, 317];
+
 function listGameKeys(ability) {
     const gameKeys = [];
     for (const field of TEXT_BY_GAME_FIELDS) {
@@ -50,24 +55,22 @@ describe("abilities", () => {
         expect(failures.map((failure) => failure.entry._id)).toEqual([]);
     });
 
-	/**
-	 * Exception for abilities 266, 267, "As One", this ability has the same
-	 * name for two different forms.
-	 */
     test("keys are the english name without special characters", () => {
-		const exceptions = new Set([266, 267]);
         const mismatches = [];
         for (const ability of abilities) {
             const expected = toKey(ability.name.english);
-            if (!exceptions.has(ability._id) && ability.key !== expected) {
+            const isShared = SHARED_NAME_IDS.has(ability._id);
+            if (!isShared && ability.key !== expected) {
                 mismatches.push(`${ability._id}: ${ability.key} → ${expected}`);
             }
         }
         expect(mismatches).toEqual([]);
     });
 
-    test("english names are unique", () => {
-        const names = abilities.map((ability) => ability.name.english);
+    test("english names are unique outside shared-name abilities", () => {
+        const names = abilities
+            .filter((ability) => !SHARED_NAME_IDS.has(ability._id))
+            .map((ability) => ability.name.english);
         expect(findDuplicates(names)).toEqual([]);
     });
 
@@ -81,9 +84,9 @@ describe("abilities", () => {
         expect(findDuplicates(keys)).toEqual([]);
     });
 
-    test("ids run from 1 to the highest id with no gaps", () => {
+    test("ids run from 1 to the highest id, skipping only unused ids", () => {
         const ids = abilities.map((ability) => ability._id);
-        expect(findMissingIds(ids)).toEqual([]);
+        expect(findMissingIds(ids)).toEqual(UNUSED_IDS);
     });
 
     test("game keys in text fields are known games", () => {

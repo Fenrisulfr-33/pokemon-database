@@ -99,9 +99,6 @@ pokedexEntries` to re-check; open differences are in
   - no game key before the move's generation: 11 moves have
     `effectChanges` for games from before they existed.
 
-- `abilities/abilities.test.js`, 1 of 11 tests: english names, "As One"
-  is used by both 266 and 267.
-
 - `_test/evolution-id-list.test.mjs` reads `_test/evolution-id-list.json`,
   which doesn't exist.
 - `pokedex/dexes/dexes.test.js`: `ULTRA_SUN_ULTRA_MOON_MELEMELE` has
@@ -133,8 +130,12 @@ pokedexEntries` to re-check; open differences are in
 
 ## Abilities with no pokemon
 
-Embody Aspect (303) has empty `pokemonWithAbility` lists. The
+Embody Aspect (301–304) has empty `pokemonWithAbility` lists. The
 Terastallized Ogerpon forms that have it aren't in `forms/`.
+
+The Embody Aspect entries were split from one PokeAPI entry. Only their
+English `effect` and `ttm` flavor text name the mask and stat; the
+French and Japanese flavor text is still the shared generic text.
 
 ## Pokedex entries filed under the wrong form
 
@@ -187,7 +188,3 @@ Added 2026-11-12 (`forms/cosmetic/`, 227 files). Not fixed:
   are visual files for forms that don't exist: Minior has one Meteor
   Form (the base, 774) and seven Core colours (774.07–774.13). The
   colour files come from PokeAPI and aren't in the Minior form tab.
-
-## Abilities
-
-Right now our abilities don't match bulbapedia in amount, and order. Need to cross reference serebii, and pokeApi again to see if two of those sources match up.
