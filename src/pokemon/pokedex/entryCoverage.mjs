@@ -33,6 +33,7 @@ const GAMES_BY_DEX_FILE = {
     "30-teal-mask.json": ["sc", "vi"],
     "31-indigo-disk.json": ["sc", "vi"],
     "32-legends-za.json": ["za"],
+    "33-mega-dimension.json": ["za"],
 };
 
 export const GAMES_BY_LEARNSET_KEY = {

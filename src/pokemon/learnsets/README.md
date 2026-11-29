@@ -2,6 +2,11 @@
 
 Learnsets is a collection that stores all the moves a pokemon can learn by game. 
 
+A pokemon or form with a learnset for a game is obtainable in that game.
+The dex says which pokemon a dex number shows; any other form (or the
+base) that's obtainable needs an entry or acquisition of its own. In
+Legends Z-A both Qwilfish and Hisuian Qwilfish have `za` learnsets.
+
 #### Structure
 - Learnsets stores method learned and `moveId`, data is later extracted from the moves collection on the server.
 - The keys come from the `KEYS.md`
@@ -10,8 +15,8 @@ Learnsets is a collection that stores all the moves a pokemon can learn by game.
   `entries/` is now the source of truth and is edited directly.
 - The Hisuian form files (`58.01`, `215.01`, `550.02`, ...) got their
   `sv` moves, Hisuian Sneasel its `la` moves, and Galarian Meowth
-  (`52.02`) its `sv` moves, from PokeAPI's
-  `/pokemon/{id}` endpoint. Evolved forms take their egg moves from
+  (`52.02`) its `swsh` and `sv` moves, and Hisuian Qwilfish, Sliggoo, Goodra and
+  Avalugg their `za` moves, from PokeAPI's `/pokemon/{id}` endpoint. Evolved forms take their egg moves from
   their first stage, like the base files do.
 - `schema.json` checks the shape of every entry (`npm run
   learnsets:validate`, rejection cases in `learnsets.schema.test.js`).

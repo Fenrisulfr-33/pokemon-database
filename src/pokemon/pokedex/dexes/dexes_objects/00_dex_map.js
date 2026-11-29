@@ -38,7 +38,7 @@ const DEX_FILES = [
     ["THE_TEAL_MASK", "30-teal-mask.json"],
     ["THE_INDIGO_DISK", "31-indigo-disk.json"],
     ["POKEMON_DEX_LEGEND_ZA", "32-legends-za.json"],
-    // TODO: add mega dimension
+    ["POKEMON_DEX_MEGA_DIMENSION", "33-mega-dimension.json"],
 ];
 
 const dexMap = new Map(

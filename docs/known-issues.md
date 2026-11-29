@@ -46,12 +46,6 @@ learn each HM, not where to find it. In `za.json`, 118 of 160 TMs have
 them. TM041's Gothita Eyelash has `quantity: null`; pokemondb gives no
 number.
 
-## Hisuian forms in Legends Z-A
-
-PokeAPI has `legends-za` moves for Hisuian Qwilfish, Sliggoo, Goodra
-and Avalugg. Base Qwilfish (211), Sliggoo, Goodra and Avalugg have
-`za` learnsets; check whether they belong to the Hisuian forms instead.
-
 ## Moves with no effect text
 
 Moves 827–919 (generation 8 Legends Arceus and generation 9) have empty
