@@ -18,6 +18,21 @@ Charmander line, chain `51` is Eevee and its eeveelutions.
 The reverse link is `national-dex.evolution`, which holds the id of the
 chain the pokemon appears in.
 
+## Fields
+
+| Field        | Type    | Required | Notes |
+| ------------ | ------- | :------: | ----- |
+| `_id`        | integer | yes | Chain number, ≥ 1 |
+| `generation` | integer | yes | Generation the base line was introduced in, ≥ 1 |
+| `evolution`  | array   | yes | At least one line; see [Shape](#shape) |
+
+No other fields are allowed. Stage values:
+
+| Value | Type   | Notes |
+| ----- | ------ | ----- |
+| `id`  | number | `national-dex._id`, or a `forms/` `_id` (`19.01`) |
+| `how` | string | How this stage is reached from the one before; left out for the first stage of a line |
+
 ## Shape
 
 `evolution` is an array of **lines**: the base line first, then any

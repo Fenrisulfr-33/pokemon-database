@@ -8,12 +8,12 @@ Amorphous, `no-eggs` is Undiscovered); `key` follows the english name.
 
 ## Fields
 
-- `_id` - PokeAPI egg-group id; `eggGroups` in `pokedex/entries` and
-  `forms/` points here
-- `key` - english name in lowercase (`water-1`)
-- `name` - name by language
-- `pokemon` - national-dex `_id`s from PokeAPI `pokemon_species`, lowest
-  first. Base species only, no forms.
+| Field     | Type      | Required | Notes |
+| --------- | --------- | :------: | ----- |
+| `_id`     | integer   | yes | PokeAPI egg-group id, ≥ 1; `eggGroups` in `pokedex/entries` and `forms/` points here |
+| `key`     | string    | yes | English name in lowercase, matching `^[a-z0-9-]+$` (`water-1`) |
+| `name`    | object    | yes | `{language: name}`; `english` required. Values non-empty |
+| `pokemon` | integer[] | yes | `national-dex._id`s from PokeAPI `pokemon_species`, lowest first. Base species only, no forms |
 
 ## Commands
 

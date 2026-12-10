@@ -29,12 +29,12 @@ English form names, e.g. `Plant Cloak`.
 
 ## Fields
 
-| Field        | Type     | Notes                                |
-| ------------ | -------- | ------------------------------------ |
-| `_id`        | number   | base pokemon id                      |
-| `key`        | string   | base pokemon key                     |
-| `pokemonIds` | number[] | every form, base first               |
-| `tab`        | array    | `[{id, name}]`: tab label per form   |
+| Field        | Type     | Required | Notes |
+| ------------ | -------- | :------: | ----- |
+| `_id`        | integer  | yes | Base pokemon's `national-dex._id`; equals `pokemonIds[0]` |
+| `key`        | string   | yes | Base pokemon's `key`, matching `^[a-z0-9-]+$` |
+| `pokemonIds` | number[] | yes | At least 2: the base id first, then each `forms/` `_id` |
+| `tab`        | object[] | yes | At least 2 `{id, name}` tab labels, in `pokemonIds` order |
 
 ## Example
 

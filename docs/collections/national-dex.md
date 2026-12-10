@@ -23,29 +23,31 @@ chain containing the pokemon.
 
 ## Fields
 
-| Field            | Type              | Notes                                    |
-| ---------------- | ----------------- | ---------------------------------------- |
-| `_id`            | number            | national dex number                      |
-| `key`            | string            | slug, e.g. `charizard`, `mr-mime`        |
-| `name`           | object            | `english` plus 7 other languages         |
-| `type`           | array             | 1-2 lowercase types, e.g. `["fire"]`     |
-| `abilities`      | object            | `normal`: 1-2 ids in slot order; `hidden`: id or `null` |
-| `baseStats`      | object            | `hp atk def spatk spdef spd total`       |
-| `info`           | object            | `height` (dm), `weight` (hg) from PokeAPI |
-| `gender`         | object            | `male`, `female` (number or `null`), `genderless` |
-| `evolution`      | number \| null    | chain id                                 |
-| `generation`     | number            |                                          |
-| `evs`            | object            | only stats that give EVs, e.g. `{spatk: 3}` |
-| `eggGroups`      | array             | `egg-groups._id`s, e.g. `[1, 7]`         |
-| `species`        | string            | e.g. `Flame Pokémon`                     |
-| `catchRate`      | number \| null    |                                          |
-| `baseFriendship` | number \| null    |                                          |
-| `baseExp`        | number            | optional                                 |
-| `growthRate`     | integer           | `growth-rates._id` (1 Slow, 2 Medium Slow, 3 Medium Fast, 4 Fast, 5 Erratic, 6 Fluctuating) |
-| `eggCycles`      | number \| null    |                                          |
-| `nameOrigin`     | array             | `[[word, meaning]]`                      |
-| `pokedexEntries` | array             | `[{gameKey: desc}]`                      |
-| `pokedexNumber`  | object            | **added on upload**, `{game: dexNo}`     |
+| Field            | Type             | Required | Notes |
+| ---------------- | ---------------- | :------: | ----- |
+| `_id`            | number           | yes | National dex number, ≥ 1. Forms use `base.NN` (`6.01`) |
+| `key`            | string           | yes | Slug matching `^[a-z0-9-]+$`, e.g. `charizard`, `mr-mime` |
+| `name`           | object           | yes | `english` (required, non-empty), `spanish`, `italian`, `japanese`, `chinese`, `korean`, `german`, `french`; no other keys |
+| `type`           | string[]         | yes | 1–2 lowercase types in slot order, e.g. `["fire"]` |
+| `abilities`      | object           | yes | `normal`: 0–2 unique `abilities._id`s in slot order (empty only for forms PokeAPI has none for); `hidden`: an `abilities._id` or `null` |
+| `baseStats`      | object           | yes | `hp atk def spatk spdef spd` integers 1–255, plus `total` |
+| `info`           | object           | yes | `height`: integer decimeters, ≥ 1; `weight`: integer hectograms, ≥ 0 (0 when the games show none). From PokeAPI |
+| `gender`         | object           | yes | `male`, `female`: percent 0–100, or `null` when unknown or genderless; `genderless`: boolean |
+| `evolution`      | integer \| null  | yes | `evolutions._id`; forms not in a chain use their base's chain; `null` when in no chain |
+| `generation`     | integer          | no  | 1–9. Not filled in for every entry yet |
+| `evs`            | object           | yes | Only stats that give EVs, each 0–3, e.g. `{spatk: 3}` |
+| `eggGroups`      | integer[]        | yes | `egg-groups._id`s, e.g. `[1, 7]`. Empty, or holding `null`, while not filled in |
+| `species`        | string           | yes | e.g. `Flame Pokémon`. Empty for a few new entries |
+| `catchRate`      | integer \| null  | yes | 0–255 |
+| `baseFriendship` | integer \| null  | yes | 0–255 |
+| `baseExp`        | integer \| null  | no  | ≥ 0. Not filled in for every entry yet |
+| `growthRate`     | integer          | yes | `growth-rates._id`, 1–6 (1 Slow, 2 Medium Slow, 3 Medium Fast, 4 Fast, 5 Erratic, 6 Fluctuating) |
+| `eggCycles`      | integer \| null  | yes | ≥ 0. 0 for a few new entries |
+| `nameOrigin`     | array            | yes | `[[word, meaning]]` pairs in display order; `meaning` may be empty until filled in |
+| `pokedexEntries` | object[]         | yes | One `{gameKey: text}` per entry, in game order. Keys match `^[a-z0-9]+$`; text is non-empty |
+| `pokedexNumber`  | object           | no  | **Added on upload**: `{game: dexNo}` |
+| `moves`          | object           | no  | **Added on upload** by `pokedex/helpers.js`, keyed by game |
+| `gameDropDown`   | object[]         | no  | **Added on upload** by `pokedex/helpers.js` |
 
 Each `pokedexEntries` key is a game key from
 [`KEYS.md`](../../src/pokemon/KEYS.md): a single game (`go`), a

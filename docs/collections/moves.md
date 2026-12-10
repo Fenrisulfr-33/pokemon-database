@@ -18,26 +18,26 @@ There is no list of pokemon on a move. To find who learns a move, search
 
 ## Fields
 
-| Field           | Type           | Notes                                       |
-| --------------- | -------------- | ------------------------------------------- |
-| `_id`           | number         | PokeAPI move id                             |
-| `key`           | string         | slug, e.g. `pound`                          |
-| `name`          | object         | every PokeAPI language; `english` required  |
-| `type`          | string         | lowercase, e.g. `normal`                    |
-| `category`      | string         | `physical`, `special` or `status`           |
-| `contest`       | string \| null | `cool`, `beauty`, `cute`, `smart`, `tough`  |
-| `pp`            | number         |                                             |
-| `power`         | number \| null | `null` for variable or no power             |
-| `accuracy`      | number \| null | `null` for moves that never miss            |
-| `contact`       | boolean        | `true` for moves in `moves/CONTACT.md`      |
-| `generation`    | number         | generation introduced                       |
-| `priority`      | number         | -7 to 5                                     |
-| `target`        | string         | PokeAPI target slug, e.g. `selected-pokemon`|
-| `meta`          | object \| null | PokeAPI meta; `null` for 92 gen 8–9 moves   |
-| `changes`       | object         | `{game: values before that game}`           |
-| `effectChanges` | object         | `{language: {game: older effect text}}`     |
-| `flavorText`    | object         | `{language: {game: in-game text}}`          |
-| `effect`        | object         | `full`, `shortEffect` (English)             |
+| Field           | Type            | Required | Notes |
+| --------------- | --------------- | :------: | ----- |
+| `_id`           | integer         | yes | PokeAPI move id, ≥ 1 |
+| `key`           | string          | yes | Slug matching `^[a-z0-9-]+$`, e.g. `pound` |
+| `name`          | object          | yes | `{language: name}` for every PokeAPI language; `english` required. Values non-empty |
+| `type`          | string          | yes | One of the 18 lowercase types, e.g. `normal` |
+| `category`      | string          | yes | `physical`, `special` or `status` |
+| `contest`       | string \| null  | yes | `cool`, `beauty`, `cute`, `smart`, `tough` or `null` |
+| `pp`            | integer         | yes | 1–64 |
+| `power`         | integer \| null | yes | 0–255; `null` for variable or no power |
+| `accuracy`      | integer \| null | yes | 0–100; `null` for moves that never miss |
+| `contact`       | boolean         | yes | `true` for moves in `moves/CONTACT.md` |
+| `generation`    | integer         | yes | Generation introduced, 1–9 |
+| `priority`      | integer         | yes | -7 to 5 |
+| `target`        | string          | yes | PokeAPI target slug, e.g. `selected-pokemon` (16 allowed values in the schema) |
+| `meta`          | object \| null  | yes | PokeAPI meta: `category`, `ailment`, `minHits`, `maxHits`, `minTurns`, `maxTurns`, `drain`, `healing`, `critRate`, `ailmentChance`, `flinchChance`, `statChance`. `null` for 92 gen 8–9 moves |
+| `changes`       | object          | yes | `{gameKey: values before that game}`; each value has at least one of `accuracy`, `power`, `pp`, `effectChance`, `type`, `effect` |
+| `effectChanges` | object          | yes | `{language: {gameKey: older effect text}}` |
+| `flavorText`    | object          | yes | `{language: {gameKey: in-game text}}` |
+| `effect`        | object          | yes | `full`, `shortEffect` (English); empty for moves 827–919 |
 
 Game keys come from `src/pokemon/constants/GAME_KEYS.js`. The format is
 built by `scripts/pokeApi/moves/getMoves.js`; see

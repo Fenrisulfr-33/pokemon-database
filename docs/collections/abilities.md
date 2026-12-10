@@ -28,16 +28,16 @@ An ability no pokemon has gets the field only once a pokemon uses it.
 
 ## Fields
 
-| Field                | Type   | Notes                                       |
-| -------------------- | ------ | ------------------------------------------- |
-| `_id`                | number | in-game ability id                          |
-| `key`                | string | slug, e.g. `stench`                         |
-| `name`               | object | `{language: name}`, `english` required      |
-| `generation`         | number | generation introduced                       |
-| `effect`             | object | `shortEffect`, `full` (English)             |
-| `effectChanges`      | object | `{language: {gameKey: older effect text}}`  |
-| `flavorText`         | object | `{language: {gameKey: in-game text}}`       |
-| `pokemonWithAbility` | object | `normal`, `hidden`: pokemon and form ids    |
+| Field                | Type    | Required | Notes |
+| -------------------- | ------- | :------: | ----- |
+| `_id`                | integer | yes | In-game ability id, ≥ 1 |
+| `key`                | string  | yes | Slug matching `^[a-z0-9-]+$`, e.g. `stench` |
+| `name`               | object  | yes | `{language: name}`; `english` required, non-empty |
+| `generation`         | integer | yes | Generation introduced, 1–9 |
+| `effect`             | object  | yes | `shortEffect`, `full`: non-empty English text |
+| `effectChanges`      | object  | no  | `{language: {gameKey: older effect text}}` |
+| `flavorText`         | object  | no  | `{language: {gameKey: in-game text}}` |
+| `pokemonWithAbility` | object  | no  | `normal`, `hidden`: unique `national-dex` and `forms/` `_id`s. Built by `updatePokemonWithAbility.js` |
 
 Language keys are listed in `scripts/pokeApi/abilities/README.md`.
 Game keys come from `GAME_KEYS` in `src/pokemon/constants/GAME_KEYS.js`.

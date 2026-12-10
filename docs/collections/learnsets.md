@@ -18,6 +18,25 @@ server fills in move details from `moves`.
 | `_id`                         | `national-dex._id`, or `forms/` `_id` for a form (1:1) |
 | last value of every tuple     | `moves._id`        |
 
+## Fields
+
+| Field       | Type   | Required | Notes |
+| ----------- | ------ | :------: | ----- |
+| `_id`       | number | yes | `national-dex._id`, ≥ 1, or a `forms/` `_id` (`3.01`) |
+| `<gameKey>` | object | no  | One of the 22 game keys below. Holds at least one method key; each method holds at least one tuple |
+
+Only `_id` and game keys are allowed. Tuple values:
+
+| Value        | Type    | Notes |
+| ------------ | ------- | ----- |
+| `level`      | integer | ≥ 1 |
+| `tmNumber`, `trNumber` | integer | ≥ 0 (TM00 and TR00 exist) |
+| `hmNumber`   | integer | ≥ 1 |
+| `generation` | integer | 1–9 |
+| `methodKey`  | string  | How it was learned in the earlier stage or game: `lv`, `tm`, `hm`, `tu`, `eg`, `ev`, `pe` or `sp` |
+| `note`       | string  | Non-empty; the original event or form text |
+| `moveId`     | integer | `moves._id`, ≥ 1; always the last value |
+
 ## Shape
 
 ```text
