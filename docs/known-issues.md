@@ -28,11 +28,21 @@ yet, so in Mongo those ids have no pokemon document.
 185 of the 253 full forms have no `learnsets` document. Every base
 pokemon has one.
 
-## Missing Indigo Disk TMs in `sv` learnsets
+## `sv` TMs that differ from PokeAPI
 
-Some base `sv` learnsets are missing TM172 and up (Indigo Disk). For
-example Growlithe (58) has no TM172 Roar (46), TM204 Double-Edge (38),
-TM207 Temper Flare (915) or TM224 Curse (174); PokeAPI has all four.
+Base `sv` learnsets got their missing TM172–229 (Indigo Disk) from
+PokeAPI on 2026-11-28. Form learnsets haven't been checked yet. Left
+alone because PokeAPI looks wrong or needs checking on Bulbapedia:
+
+- PokeAPI gives the base forms some TMs that look like their Hisuian
+  form's: Typhlosion (157) Night Shade, Confuse Ray, Calm Mind, Hex;
+  Samurott (503) Dark Pulse, Snarl; Decidueye (724) Reversal, Scary
+  Face, Taunt, Brick Break, Rock Tomb, Bulk Up, Close Combat, Aura
+  Sphere, Focus Blast.
+- PokeAPI also has Dartrix (723) Night Shade, Confuse Ray, Light Screen
+  and Charmeleon (5) Focus Blast, which we don't.
+- We have Walking Wake (1009) Dragon Tail and Annihilape (979) Close
+  Combat and Tera Blast; PokeAPI doesn't.
 
 ## TM lists in `moves/machines-records/tms`
 
