@@ -37,6 +37,8 @@ Also:
 - [Not uploaded](not-uploaded.md): `forms/`, `dexes/`, `competitive/`
   and other data that feeds the collections but isn't one
 - [Known issues](known-issues.md): broken or out-of-date references
+- [Sources](sources.md): where each piece of data came from, and how
+  to cite a source
 - [Data sources](../src/pokemon/dataSources/README.md): compares
   fields with outside sources (Bulbapedia; PokeAPI planned); open
   differences go in `differences.<source>.md` next to the entity's
