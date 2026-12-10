@@ -4,10 +4,10 @@ The `https://pokeapi.co/api/v2/ability/{id/name}` endpoint returns ability data
 
 ### Building entries
 
-`node src/pokemon/pokeApi/abilities/getAbilities.js` fetches abilities
+`node scripts/pokeApi/abilities/getAbilities.js` fetches abilities
 1 to `amountOfAbilities` (`CONSTANTS.mjs`), converts each one to the
 target format below, and writes it to
-`src/pokemon/pokeApi/abilities/entries/{id}-{name}.json`. Files that
+`scripts/pokeApi/abilities/entries/{id}-{name}.json`. Files that
 already exist are overwritten.
 
 `pokemonWithAbility` is copied from the matching file in
@@ -184,8 +184,8 @@ language is lost.
 - Change `\n`, `\n\n` and `\f` in effect and flavor text to single
   spaces.
 
-These helpers live in `src/pokemon/pokeApi/pokeApiFormat.js` and are
-shared with `pokeApi/moves/getMoves.js`.
+These helpers live in `scripts/pokeApi/pokeApiFormat.js` and are
+shared with `scripts/pokeApi/moves/getMoves.js`.
 
 ### Dropped fields
 

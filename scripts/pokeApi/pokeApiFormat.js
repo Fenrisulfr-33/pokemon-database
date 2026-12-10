@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-import { GAME_KEYS } from "../constants/GAME_KEYS.js";
+import { GAME_KEYS } from "#constants/GAME_KEYS.js";
 
 const LANGUAGE_KEYS = {
     "en": "english",

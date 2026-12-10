@@ -40,7 +40,7 @@ There is no list of pokemon on a move. To find who learns a move, search
 | `effect`        | object         | `full`, `shortEffect` (English)             |
 
 Game keys come from `src/pokemon/constants/GAME_KEYS.js`. The format is
-built by `src/pokemon/pokeApi/moves/getMoves.js`; see
+built by `scripts/pokeApi/moves/getMoves.js`; see
 `src/pokemon/moves/README.md`.
 
 ## Example

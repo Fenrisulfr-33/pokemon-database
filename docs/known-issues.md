@@ -2,7 +2,11 @@
 
 Results of checking every reference between the `entries/` folders.
 
-Whenever a known issue is fixed, commit and remove the section that known-issue related too.
+Whenever a known issue is fixed
+1. Notify me the known issue is fixed.
+2. If the issue is fixed remove that section.
+3. Ask to commit
+4. If committing only add the files that fixed the issue to the commit.
 
 ## Links that hold
 
@@ -41,7 +45,7 @@ learn each HM, not where to find it. In `za.json`, 118 of 160 TMs have
 ## TM locations for Indigo Disk
 
 `moves/machines-records/tms/sv.json` comes from pokemondb
-(`src/pokemon/webscraping/scrapeTms.js`). TM172–229 have
+(`scripts/webscraping/scrapeTms.js`). TM172–229 have
 `location: []` and `craft: null` because pokemondb lists neither for
 them. TM041's Gothita Eyelash has `quantity: null`; pokemondb gives no
 number.
@@ -72,7 +76,7 @@ These came from PokeAPI and were not fixed:
 PokeAPI returns `meta: null` for 92 moves: 24 from generation 8 (mostly
 Legends Arceus, such as `dire-claw` and `stone-axe`) and 68 from
 generation 9 (such as `upper-hand` and `malignant-chain`).
-`pokeApi/moves/getMoves.js` writes `meta: null` for them.
+`scripts/pokeApi/moves/getMoves.js` writes `meta: null` for them.
 
 ## Hyphen line breaks in flavor text
 
@@ -97,7 +101,7 @@ pokedexEntries` to re-check; open differences are in
 
 ## Failing tests
 
-5 of 22 test suites fail (`npm test`):
+4 of 21 test suites fail (`npm test`):
 
 - `pokedex-numbers/pokedex-numbers.test.js` has no tests yet, so Jest
   fails the suite ("Your test suite must contain at least one test").
@@ -109,8 +113,6 @@ pokedexEntries` to re-check; open differences are in
   - no game key before the move's generation: 11 moves have
     `effectChanges` for games from before they existed.
 
-- `_test/evolution-id-list.test.mjs` reads `_test/evolution-id-list.json`,
-  which doesn't exist.
 - `pokedex/dexes/dexes.test.js`: `ULTRA_SUN_ULTRA_MOON_MELEMELE` has
   149 entries instead of 150.
 

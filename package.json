@@ -38,8 +38,8 @@
     "moves:validate": "node src/pokemon/moves/validation.mjs",
     "learnsets:validate": "node src/pokemon/learnsets/validation.mjs",
     "form-tabs:validate": "node src/pokemon/formTabs/validation.mjs",
-    "forms:fetch": "node src/pokemon/pokeApi/buildForms.mjs && node src/pokemon/pokeApi/formEntries/fetchFormDetails.js &&node src/pokemon/pokeApi/formEntries/fetchCosmeticForms.js",
-    "forms:build": "node src/pokemon/pokeApi/formEntries/buildFormEntries.js",
+    "forms:fetch": "node scripts/pokeApi/buildForms.mjs && node scripts/pokeApi/formEntries/fetchFormDetails.js &&node scripts/pokeApi/formEntries/fetchCosmeticForms.js",
+    "forms:build": "node scripts/pokeApi/formEntries/buildFormEntries.js",
     "data:check": "node src/pokemon/dataSources/checkData.js",
     "data:apply": "node src/pokemon/dataSources/applyData.js",
     "bulbapedia:check": "node src/pokemon/dataSources/checkData.js bulbapedia",
@@ -61,6 +61,7 @@
 	"#moves/*": "./src/pokemon/moves/*",
 	"#pokedex/*": "./src/pokemon/pokedex/*",
 	"#evolutions/*": "./src/pokemon/evolutions/*",
+	"#constants/*": "./src/pokemon/constants/*",
 	"#genericFunctions/*": "./src/genericFunctions/*"
   },
   "devDependencies": {

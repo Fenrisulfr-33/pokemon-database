@@ -178,8 +178,8 @@ pokeApi data
 
 new format
 
-Built by `src/pokemon/pokeApi/moves/getMoves.js`. See
-`src/pokemon/pokeApi/moves/README.md` for how each field is built.
+Built by `scripts/pokeApi/moves/getMoves.js`. See
+`scripts/pokeApi/moves/README.md` for how each field is built.
 
 ```json
 {

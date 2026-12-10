@@ -16,10 +16,10 @@ const GAMES_WITH_CRAFTING = ["sv"];
 const GAMES_WITH_TRS = ["swsh"];
 const CRAFT_PREFIX = "(TM Machine: ";
 const TMS_DIR = fileURLToPath(
-    new URL("../moves/machines-records/tms/", import.meta.url)
+    new URL("../../src/pokemon/moves/machines-records/tms/", import.meta.url)
 );
 const TRS_DIR = fileURLToPath(
-    new URL("../moves/machines-records/trs/", import.meta.url)
+    new URL("../../src/pokemon/moves/machines-records/trs/", import.meta.url)
 );
 
 function buildMoveIdsByKey() {

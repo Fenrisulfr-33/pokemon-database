@@ -2,7 +2,7 @@
 
 JSON API at `https://pokeapi.co/api/v2/`. Preferred for plain numbers
 (see the table in SKILL.md). Field mapping notes live in
-`src/pokemon/pokeApi/POKE_API.md`.
+`scripts/pokeApi/POKE_API.md`.
 
 ## Status
 
@@ -10,7 +10,7 @@ JSON API at `https://pokeapi.co/api/v2/`. Preferred for plain numbers
   `src/pokemon/dataSources/` yet, so `data:check -- pokeapi ...` fails.
   Don't write PokeAPI values into entries by hand while it's missing;
   list what you found and tell the user.
-- **Build scripts** (existing, in `src/pokemon/pokeApi/`): generate
+- **Build scripts** (existing, in `scripts/pokeApi/`): generate
   data from PokeAPI, e.g. `buildPokemon.mjs`, `buildMoves.mjs`,
   `buildAbilities.mjs`, and `npm run forms:fetch` / `forms:build`.
   They write their own output folders, not the upload `entries/`. Ask
@@ -20,7 +20,7 @@ JSON API at `https://pokeapi.co/api/v2/`. Preferred for plain numbers
 ## Looking something up
 
 For a one-off question, fetch the endpoint and answer; don't edit data.
-`src/pokemon/pokeApi/apiRequest.mjs` exports `fetchData(endpoint)`.
+`scripts/pokeApi/apiRequest.mjs` exports `fetchData(endpoint)`.
 Don't ask the user to run `node -e` commands.
 
 | Need                                   | Endpoint                         |

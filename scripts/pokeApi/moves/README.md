@@ -5,10 +5,10 @@ A sample response is in `src/pokemon/moves/README.md`.
 
 ### Building entries
 
-`node src/pokemon/pokeApi/moves/getMoves.js` fetches moves 1 to
+`node scripts/pokeApi/moves/getMoves.js` fetches moves 1 to
 `amountOfMoves` (`CONSTANTS.mjs`), converts each one to the format in
 `src/pokemon/moves/README.md`, and writes it to
-`src/pokemon/pokeApi/moves/entries/{id}-{name}.json`. Files that
+`scripts/pokeApi/moves/entries/{id}-{name}.json`. Files that
 already exist are overwritten.
 
 `contact` is copied from the matching file in
@@ -42,8 +42,8 @@ there are `true`, every other move is `false`.
 | `effect.shortEffect` | `effect_entries[]` where language is `en`, `short_effect` |
 
 Language keys, game keys and text cleanup are the same as abilities
-(see `src/pokemon/pokeApi/abilities/README.md`). Both scripts share them
-through `src/pokemon/pokeApi/pokeApiFormat.js`.
+(see `scripts/pokeApi/abilities/README.md`). Both scripts share them
+through `scripts/pokeApi/pokeApiFormat.js`.
 
 ### `meta`
 

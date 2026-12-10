@@ -13,7 +13,7 @@ Technical machines are moves that can be given to a pokemon if they are able to 
 
 `bw`, `swsh`, `bdsp`, `sv` and `za` are scraped from pokemondb
 (`https://pokemondb.net/<game>/tms`) by
-`node src/pokemon/webscraping/scrapeTms.js [games...]`. Only `sv` has a
+`node scripts/webscraping/scrapeTms.js [games...]`. Only `sv` has a
 `craft` key. The other files were converted from
 `technical-machines/tms.js`. Sword/Shield TMs start at `_id` 0.
 

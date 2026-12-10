@@ -20,7 +20,8 @@ website lives in a separate repo).
 - `src/pokemon/helpers/` — shared upsert / path helpers
 - `src/genericFunctions/` — non-Pokemon-specific helpers
   (`schemaValidation.mjs` exports `validateEntries`)
-- `src/pokemon/webscraping/`, `pokeApi/` — scripts that generate data
+- `scripts/pokeApi/`, `scripts/webscraping/` — scripts that generate
+  data (PokeAPI downloads live next to the scripts that fetch them)
 - `docs/` — collection docs (`docs/collections/`) and
   `docs/known-issues.md`
 - Import aliases: `#helpers/*`, `#pokedex/*`, `#evolutions/*`, etc.

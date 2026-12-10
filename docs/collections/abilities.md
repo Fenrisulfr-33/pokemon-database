@@ -2,7 +2,7 @@
 
 One document per ability. Source:
 `src/pokemon/abilities/entries/{_id}-{key}.json` (317 files), built from
-PokeAPI by `src/pokemon/pokeApi/abilities/getAbilities.js`.
+PokeAPI by `scripts/pokeApi/abilities/getAbilities.js`.
 Schema: `src/pokemon/abilities/schema.json`.
 
 `_id` is the in-game ability id, as numbered on Bulbapedia's
@@ -39,7 +39,7 @@ An ability no pokemon has gets the field only once a pokemon uses it.
 | `flavorText`         | object | `{language: {gameKey: in-game text}}`       |
 | `pokemonWithAbility` | object | `normal`, `hidden`: pokemon and form ids    |
 
-Language keys are listed in `src/pokemon/pokeApi/abilities/README.md`.
+Language keys are listed in `scripts/pokeApi/abilities/README.md`.
 Game keys come from `GAME_KEYS` in `src/pokemon/constants/GAME_KEYS.js`.
 
 ## Example

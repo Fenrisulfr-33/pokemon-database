@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import axios from "axios";
 import cheerio from "cheerio";
-import readJson from "../../genericFunctions/files/readJson.js";
+import readJson from "#genericFunctions/files/readJson.js";
 import { gamesToScrape } from './gamesToScrape.js';
 
 const __filename = fileURLToPath(import.meta.url);

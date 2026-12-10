@@ -141,7 +141,7 @@ of a game (`x-y-central`, `sun-moon-melemele`) gets its own key. In code, use
 ## Move learn methods
 
 Collected from `moves/games/*.json`, `legends-za-moves.json` and the
-PokeAPI `move_learn_method` values in `pokeApi/pokemon/*.json`.
+PokeAPI `move_learn_method` values in `scripts/pokeApi/pokemon/*.json`.
 
 Source: **G** = game files, **P** = PokeAPI.
 

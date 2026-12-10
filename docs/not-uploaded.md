@@ -42,6 +42,6 @@ Empty placeholder folder (`entries/` and an empty `README.md`).
 
 ## Other folders
 
-- `pokeApi/`: raw PokeAPI downloads used to build or check entries.
-- `webscraping/`: scrapers that produced some of the source data.
+- `scripts/pokeApi/`: raw PokeAPI downloads used to build or check entries.
+- `scripts/webscraping/`: scrapers that produced some of the source data.
 - `constants/`: shared constants (dex lengths, learn methods).

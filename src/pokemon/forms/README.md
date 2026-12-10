@@ -27,7 +27,7 @@ Files are named `{_id}-{form}-{pokemonName}.json`, e.g.
 `6.01-mega-x-charizard.json`. `key` is the file name without the id.
 There are 553 files: every form PokeAPI lists as its own pokemon (326),
 plus 227 cosmetic forms PokeAPI lists under one pokemon (in
-`pokeApi/cosmeticForms/`). Arceus's "???" form is skipped, because
+`scripts/pokeApi/cosmeticForms/`). Arceus's "???" form is skipped, because
 `unknown` isn't a schema type.
 
 # Goals
@@ -95,7 +95,7 @@ the base pokemon, except `type` (from PokeAPI's form) and
 
 | Field | Source |
 | ----- | ------ |
-| `type`, `abilities`, `baseStats`, `info`, `evs` | `pokeApi/forms/entries/` |
+| `type`, `abilities`, `baseStats`, `info`, `evs` | `scripts/pokeApi/forms/entries/` |
 | `name`, `generation`, `baseExp` | PokeAPI `pokemon-form` and `pokemon` |
 | `eggGroups`, `species`, `catchRate`, `baseFriendship`, `growthRate`, `eggCycles`, `nameOrigin`, `gender` | the form's current file, else the base pokemon |
 | `pokedexEntries` | the form's current file, else `{}` |
@@ -106,19 +106,19 @@ the languages PokeAPI has for forms.
 
 ### Rebuilding
 
-The scripts are in `src/pokemon/pokeApi/formEntries/`.
+The scripts are in `scripts/pokeApi/formEntries/`.
 
 1. `npm run forms:fetch` first downloads every form PokeAPI lists as its
-   own pokemon (ids 10001–10326) into `pokeApi/forms/entries/`. That
+   own pokemon (ids 10001–10326) into `scripts/pokeApi/forms/entries/`. That
    folder isn't kept in the repo; it only exists for a rebuild. Next it
    saves each form's names, game and base experience into
-   `pokeApi/formDetails/`, skipping forms that already have a file. Last
+   `scripts/pokeApi/formDetails/`, skipping forms that already have a file. Last
    it fetches every pokemon's form list again and saves the cosmetic
-   forms into `pokeApi/cosmeticForms/`. That step makes about 1,600
+   forms into `scripts/pokeApi/cosmeticForms/`. That step makes about 1,600
    requests and takes a few minutes.
 2. `npm run forms:build` rewrites every file in this folder from those
    sources and prints the forms still missing data.
-3. Delete `pokeApi/forms/entries/` once the build looks right.
+3. Delete `scripts/pokeApi/forms/entries/` once the build looks right.
 
 Edits to species fields and `pokedexEntries` in these files are kept,
 because the current file is read first. Edits to battle fields (`type`,
