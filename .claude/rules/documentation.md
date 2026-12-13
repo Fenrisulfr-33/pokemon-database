@@ -28,6 +28,7 @@ description: Universal documentation style rules for the entire project
 
 <!-- When finding issues with data or differences between our data and outside data show it in a table rather than in prose -->
 - Use tables to highlight discrepancies between our data and external sources for clarity. All these tables should follow the same consistent formatting rules as other tables in the documentation. Additionally, add checkboxes to each row so I can manually verify each discrepancy.
+- Exception: the generated `differences.<source>.md` reports use their `Decision` column (`accept` / `reject`) instead of a checkbox, because `data:apply` reads it.
 
 # Known Issues
 

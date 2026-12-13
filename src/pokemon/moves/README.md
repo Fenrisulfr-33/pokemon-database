@@ -245,3 +245,15 @@ Built by `scripts/pokeApi/moves/getMoves.js`. See
 - `changes` is keyed by game. Each value holds the stats the move had
   **before** that game. Tackle had 95 accuracy and 35 power until
   Black/White, then 50 power until Sun/Moon.
+
+## Dynamic moves
+
+Some moves have no fixed power, so `power` is `null`. Hard Press
+(`912-hard-press.json`) does:
+
+$$\text{Power} = \left\lfloor 100 \times
+\frac{\text{Current HP}_{\text{target}}}{\text{Max HP}_{\text{target}}}
+\right\rfloor$$
+
+Its entry doesn't store `null` yet; see the "Move data from PokeAPI"
+section of [known issues](../../../docs/known-issues.md).

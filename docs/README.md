@@ -13,7 +13,7 @@ document, and its `_id` is the Mongo `_id`.
 | `moves`        | `src/pokemon/moves/entries`      | `npm run upsert:moves`      | `moves/schema.json`      |
 | `learnsets`    | `src/pokemon/learnsets/entries`  | `npm run upsert:learnsets`  | `learnsets/schema.json`  |
 | `evolutions`   | `src/pokemon/evolutions/entries` | `npm run upsert:evolutions` | `evolutions/schema.json` |
-| `form-tabs`    | `src/pokemon/formTabs/entries`   | `node src/pokemon/formTabs/upsert.js` | `formTabs/schema.json` |
+| `form-tabs`    | `src/pokemon/formTabs/entries`   | `npm run upsert:form-tabs`  | `formTabs/schema.json`   |
 | `growth-rates` | `src/pokemon/growth-rate/entries` | `npm run upsert:growth-rate` | `growth-rate/schema.json` |
 | `egg-groups`   | `src/pokemon/egg-group/entries` | `npm run upsert:egg-group` | `egg-group/schema.json` |
 
@@ -144,5 +144,6 @@ flowchart LR
 - `replaceOne` swaps the whole document, so fields removed from a file
   disappear from Mongo on the next upload. Documents whose file was
   deleted are **not** removed from Mongo.
-- `npm run upsert:all` runs abilities, moves, learnsets, pokemon and
-  evolutions. It does not upload `form-tabs`.
+- `npm run upsert:all` runs abilities, moves, learnsets, pokemon,
+  evolutions, growth-rate and egg-group. It does not upload `form-tabs`;
+  run `npm run upsert:form-tabs` for that.

@@ -9,7 +9,7 @@ description: Universal code style rules for the entire project
 - Don't abbreviate names. `getUserProfile` not `getUsrProf`. Clarity beats brevity.
 - No commented-out code. Delete it. Git remembers.
 - Handle errors explicitly. Don't swallow exceptions or ignore error returns.
-- Keep files under 300 lines. If a file is growing, extract a module. Unless their .json files, which can be longer.
+- Keep files under 300 lines. If a file is growing, extract a module. Unless their .json files, which can be longer. Helper files (`helpers.mjs`, `helpers/`) can also be longer; one big helper file is fine.
 - Imports go at the top, grouped: stdlib, external packages, internal modules.
 
 <!--

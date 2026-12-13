@@ -1,33 +1,26 @@
 {
-  "name": "js-json-file-converter-creator",
+  "name": "pokemon-data-tool",
   "version": "1.0.0",
-  "description": "---",
-  "main": "00-moves_rewrite.js",
+  "description": "Builds, validates and uploads Pokemon data to MongoDB",
   "type": "module",
   "dependencies": {
     "ajv": "^8.18.0",
     "axios": "^0.27.2",
     "cheerio": "^1.0.0-rc.10",
     "dotenv": "^17.4.2",
-    "express": "^4.18.1",
-    "fs": "^0.0.1-security",
-    "jest": "^30.3.0",
-    "mongodb": "^6.3.0",
-    "node-fetch": "^2.6.1",
-    "nodemon": "^2.0.16",
-    "pretty": "^2.0.0"
+    "mongodb": "^6.3.0"
   },
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "start": "",
     "create-dex": "node src/pokemon/pokedex/dexes/createNewDex.js -- arg1 arg2",
     "upsert:abilities": "node src/pokemon/abilities/upsert.js",
     "upsert:moves": "node src/pokemon/moves/upsert.js",
     "upsert:learnsets": "node src/pokemon/learnsets/upsert.js",
     "upsert:pokemon": "node src/pokemon/pokedex/upsert.js",
-	"upsert:evolutions": "node src/pokemon/evolutions/upsert.js",
+    "upsert:evolutions": "node src/pokemon/evolutions/upsert.js",
     "upsert:growth-rate": "node src/pokemon/growth-rate/upsert.js",
     "upsert:egg-group": "node src/pokemon/egg-group/upsert.js",
+    "upsert:form-tabs": "node src/pokemon/formTabs/upsert.js",
     "upsert:all": "npm run upsert:abilities && npm run upsert:moves && npm run upsert:learnsets && npm run upsert:pokemon && npm run upsert:evolutions && npm run upsert:growth-rate && npm run upsert:egg-group",
     "evolutions:validate": "node src/pokemon/evolutions/validation.mjs",
     "pokedex:validate": "node src/pokemon/pokedex/validation.mjs",
@@ -47,24 +40,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Fenrisulfr-33/js-json-file-converter-creator.git"
+    "url": "git+https://github.com/Fenrisulfr-33/pokemon-database.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Fenrisulfr-33/js-json-file-converter-creator/issues"
+    "url": "https://github.com/Fenrisulfr-33/pokemon-database/issues"
   },
-  "homepage": "https://github.com/Fenrisulfr-33/js-json-file-converter-creator#readme",
+  "homepage": "https://github.com/Fenrisulfr-33/pokemon-database#readme",
   "imports": {
     "#helpers/*": "./src/pokemon/helpers/*",
-	"#abilities/*": "./src/pokemon/abilities/*",
-	"#moves/*": "./src/pokemon/moves/*",
-	"#pokedex/*": "./src/pokemon/pokedex/*",
-	"#evolutions/*": "./src/pokemon/evolutions/*",
-	"#constants/*": "./src/pokemon/constants/*",
-	"#genericFunctions/*": "./src/genericFunctions/*"
+    "#abilities/*": "./src/pokemon/abilities/*",
+    "#moves/*": "./src/pokemon/moves/*",
+    "#pokedex/*": "./src/pokemon/pokedex/*",
+    "#evolutions/*": "./src/pokemon/evolutions/*",
+    "#constants/*": "./src/pokemon/constants/*",
+    "#genericFunctions/*": "./src/genericFunctions/*"
   },
   "devDependencies": {
+    "jest": "^30.3.0",
     "prettier": "3.9.5"
   }
 }

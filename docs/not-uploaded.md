@@ -36,10 +36,6 @@ data it refers to things by **key**, not id:
 | `ability`  | `abilities.key`             |
 | `heldItem` | item key (`items/items.json`) |
 
-## `pokedexEntries/`
-
-Empty placeholder folder (`entries/` and an empty `README.md`).
-
 ## Other folders
 
 - `scripts/pokeApi/`: raw PokeAPI downloads used to build or check entries.

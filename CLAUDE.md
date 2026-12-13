@@ -51,7 +51,7 @@ website lives in a separate repo).
 	- `bulbapedia:check` / `bulbapedia:apply` are shortcuts for the
 	  `bulbapedia` source
 - Upload: 
-	- `npm run upsert:<abilities|moves|learnsets|pokemon|evolutions|growth-rate|egg-group|all>`
+	- `npm run upsert:<abilities|moves|learnsets|pokemon|evolutions|growth-rate|egg-group|form-tabs|all>`
 
 ## Verification
 After every change:
