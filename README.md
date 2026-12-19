@@ -19,8 +19,7 @@ connect, and the upload flow.
 
 | Command                                  | What it does                          |
 | ---------------------------------------- | ------------------------------------- |
-| `npm test`                               | Run the Jest suites                   |
-| `npm run <entity>:validate`              | Check an entity's entries against its schema |
+| `npm test`                               | Run the Jest suites, including each collection's schema check |
 | `npm run upsert:<entity>`                | Upload one collection                 |
 | `npm run upsert:all`                     | Upload every collection but `form-tabs` |
 | `npm run data:check -- <source> <field>` | Compare a field with an outside source |

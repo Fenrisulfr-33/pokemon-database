@@ -133,15 +133,15 @@ const moves = getMoves();
 const contactNamesOfMoves = new Set(moves.map(contactName));
 
 describe("moves", () => {
+    test("every entry passes schema validation", () => {
+        const failures = validateEntries(schema, moves);
+        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
+    });
+
     test("file names follow {_id}-{key}.json, with no extra files", () => {
         const expected = moves.map((move) => `${move._id}-${move.key}.json`);
         const actual = listJsonFileNames(MOVES_ENTRIES_DIR);
         expect(actual.sort()).toEqual(expected.sort());
-    });
-
-    test("every entry passes schema validation", () => {
-        const failures = validateEntries(schema, moves);
-        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
     });
 
     test("keys are the english name without special characters", () => {

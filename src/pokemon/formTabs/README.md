@@ -13,9 +13,8 @@ src/pokemon/
 |--formTabs/
 	|--entries/					# pokemon that can have multiple forms get a formTab
 	|--upsert.js 				# adds/replaced formsTabs to database for quick lookup on site
-	|--schema.json 				# shape of each entry (npm run form-tabs:validate)
-	|--validation.mjs 			# checks every entry against schema.json
-	|--formTabs.test.js 		# data checks on formTabs/entries
+	|--schema.json 				# shape of each entry
+	|--formTabs.test.js 		# schema and data checks on formTabs/entries
 ```
 
 # Purposes for data model

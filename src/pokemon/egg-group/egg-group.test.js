@@ -36,17 +36,17 @@ function findPokemonWithUnknownEggGroups(pokemonList) {
 }
 
 describe("egg-group", () => {
+    test("every entry passes schema validation", () => {
+        const failures = validateEntries(schema, eggGroups);
+        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
+    });
+
     test("file names follow {_id}-{key}.json, with no extra files", () => {
         const expected = eggGroups.map(
             (eggGroup) => `${eggGroup._id}-${eggGroup.key}.json`
         );
         const actual = listJsonFileNames(EGG_GROUP_ENTRIES_DIR);
         expect(actual.sort()).toEqual(expected.sort());
-    });
-
-    test("every entry passes schema validation", () => {
-        const failures = validateEntries(schema, eggGroups);
-        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
     });
 
     test("ids are unique", () => {

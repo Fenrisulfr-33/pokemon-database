@@ -17,5 +17,5 @@ Amorphous, `no-eggs` is Undiscovered); `key` follows the english name.
 
 ## Commands
 
-- `npm run egg-group:validate` - schema check
+- `npm test -- egg-group` - schema and data checks
 - `MONGO_ENV=dev npm run upsert:egg-group` - upload

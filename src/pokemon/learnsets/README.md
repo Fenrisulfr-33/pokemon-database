@@ -18,8 +18,8 @@ Legends Z-A both Qwilfish and Hisuian Qwilfish have `za` learnsets.
   (`52.02`) its `swsh` and `sv` moves, and Hisuian Qwilfish, Sliggoo, Goodra and
   Avalugg their `za` moves, from PokeAPI's `/pokemon/{id}` endpoint. Evolved forms take their egg moves from
   their first stage, like the base files do.
-- `schema.json` checks the shape of every entry (`npm run
-  learnsets:validate`, rejection cases in `learnsets.schema.test.js`).
+- `schema.json` checks the shape of every entry (checked in
+  `learnsets.test.js`, rejection cases in `learnsets.schema.test.js`).
   Whether the moves are actually correct still has to be checked
   manually against PokeAPI.
 

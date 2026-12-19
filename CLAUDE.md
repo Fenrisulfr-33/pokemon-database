@@ -15,7 +15,8 @@ website lives in a separate repo).
   abilities, moves, evolutions, learnsets, formTabs, ...). This is the
   data that gets uploaded.
 - `src/pokemon/<entity>/upsert.js` — pushes that entity to MongoDB
-- `src/pokemon/<entity>/validation.mjs` — schema check for that entity
+- `src/pokemon/<entity>/<entity>.test.js` — schema check (first test)
+  and data checks for that entity
 - `src/pokemon/<entity>/schema.json` — JSON Schema for that entity
 - `src/pokemon/helpers/` — shared upsert / path helpers
 - `src/genericFunctions/` — non-Pokemon-specific helpers
@@ -28,16 +29,9 @@ website lives in a separate repo).
   (see `imports` in `package.json`)
 
 ## Commands
-- Test: 
+- Test (includes every collection's schema check): 
 	- `npm test`
-- Validate: 
-	- `npm run pokedex:validate` 
-	- `npm run evolutions:validate`
-    - `npm run moves:validate` 
-	- `npm run learnsets:validate`
-	- `npm run form-tabs:validate`
-	- `npm run growth-rate:validate`
-	- `npm run egg-group:validate`
+	- `npm test -- <entity>` for one collection (e.g. `npm test -- moves`)
 - Lock a verified pokedex field (only when I ask):
 	- `npm run pokedex:lock -- <field>`
 - Rebuild growth-rate `pokemon` arrays:
@@ -57,9 +51,8 @@ website lives in a separate repo).
 After every change:
 1. `npm test` — some suites already fail; see `docs/known-issues.md`.
    Don't add new failures.
-2. The `*:validate` script for any entity whose data changed.
-3. Update any documentation pertaining to the change.
-4. If the change fixed a `known-issue` in `known-issues.md` remove the section pertaining to the `known-isses`.
+2. Update any documentation pertaining to the change.
+3. If the change fixed a `known-issue` in `known-issues.md` remove the section pertaining to the `known-isses`.
 
 ## Conventions
 - Treat `src/pokemon/evolutions/entries` as the source of truth for

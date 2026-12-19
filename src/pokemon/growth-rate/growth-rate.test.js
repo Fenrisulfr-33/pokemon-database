@@ -35,17 +35,17 @@ function experienceAlwaysRises(growthRate) {
 }
 
 describe("growth-rate", () => {
+    test("every entry passes schema validation", () => {
+        const failures = validateEntries(schema, growthRates);
+        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
+    });
+
     test("file names follow {_id}-{key}.json, with no extra files", () => {
         const expected = growthRates.map(
             (growthRate) => `${growthRate._id}-${growthRate.key}.json`
         );
         const actual = listJsonFileNames(GROWTH_RATE_ENTRIES_DIR);
         expect(actual.sort()).toEqual(expected.sort());
-    });
-
-    test("every entry passes schema validation", () => {
-        const failures = validateEntries(schema, growthRates);
-        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
     });
 
     test("ids are unique", () => {

@@ -17,6 +17,6 @@ calls Medium Fast "medium".
 
 ## Commands
 
-- `npm run growth-rate:validate` - schema check
+- `npm test -- growth-rate` - schema and data checks
 - `npm run growth-rate:update-pokemon` - rebuild the `pokemon` arrays
 - `MONGO_ENV=dev npm run upsert:growth-rate` - upload

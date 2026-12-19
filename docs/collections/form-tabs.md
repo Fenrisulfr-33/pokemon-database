@@ -3,11 +3,11 @@
 One document per pokemon that has more than one form. It drives the form
 switcher (tab bar) on the website. Source:
 `src/pokemon/formTabs/entries/{_id}-{key}.json` (126 files). Schema:
-`src/pokemon/formTabs/schema.json`, checked with
-`npm run form-tabs:validate`.
+`src/pokemon/formTabs/schema.json`, checked by
+`formTabs.test.js` (`npm test`).
 
-Uploaded with `node src/pokemon/formTabs/upsert.js`; it is not part of
-`npm run upsert:all` and has no npm script.
+Uploaded with `npm run upsert:form-tabs`; it is not part of
+`npm run upsert:all`.
 
 ## Relations
 

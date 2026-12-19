@@ -11,7 +11,7 @@ export const pokedexEntriesField = Object.freeze({
     reportPath: path.join(POKEDEX_ENTRIES_DIR, "..",
         "differences.bulbapedia.md"),
     locksPath: path.join(POKEDEX_ENTRIES_DIR, "..", "locks", "locks.json"),
-    validateCommand: "npm run pokedex:validate",
+    validateCommand: "npm test -- pokedex.test",
     kindDescriptions: Object.freeze({
         wording: "Bulbapedia's text has different words; accepting"
             + " writes it in our casing and apostrophe style.",

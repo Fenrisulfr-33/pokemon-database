@@ -35,17 +35,17 @@ function findFormTabs(isBroken) {
 }
 
 describe("form-tabs", () => {
+    test("every entry passes schema validation", () => {
+        const failures = validateEntries(schema, formTabs);
+        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
+    });
+
     test("file names follow {_id}-{key}.json, with no extra files", () => {
         const expected = formTabs.map(
             (formTab) => `${formTab._id}-${formTab.key}.json`
         );
         const actual = listJsonFileNames(FORM_TABS_ENTRIES_DIR);
         expect(actual.sort()).toEqual(expected.sort());
-    });
-
-    test("every entry passes schema validation", () => {
-        const failures = validateEntries(schema, formTabs);
-        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
     });
 
     test("ids are unique", () => {

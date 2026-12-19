@@ -40,6 +40,11 @@ const abilities = getAbilities();
 const pokemonWithAbilities = readPokemonWithAbilities();
 
 describe("abilities", () => {
+    test("every entry passes schema validation", () => {
+        const failures = validateEntries(schema, abilities);
+        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
+    });
+
     test("file names follow {_id}-{key}.json", () => {
         const fileNames = new Set(listJsonFileNames(ABILITIES_ENTRIES_DIR));
         const missing = [];
@@ -48,11 +53,6 @@ describe("abilities", () => {
             if (!fileNames.has(expected)) missing.push(expected);
         }
         expect(missing).toEqual([]);
-    });
-
-    test("every entry passes schema validation", () => {
-        const failures = validateEntries(schema, abilities);
-        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
     });
 
     test("keys are the english name without special characters", () => {

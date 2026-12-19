@@ -14,8 +14,8 @@ from another pokemon make up a chain. The ids are unique.
 
 ## 1. Schema
 
-The full schema is in [`schema.json`](./schema.json). Check entries
-against it with `npm run evolutions:validate`.
+The full schema is in [`schema.json`](./schema.json). `evolutions.test.js`
+checks every entry against it.
 
 Each entry has three required fields and nothing else:
 

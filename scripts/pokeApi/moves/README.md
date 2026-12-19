@@ -107,5 +107,5 @@ the move's `effect_chance` (for `changes[].effect`, the old
 ### Schema
 
 `src/pokemon/moves/schema.json` validates this shape. Run
-`npm run moves:validate` after copying new entries into
+`npm test -- moves` after copying new entries into
 `src/pokemon/moves/entries/`.

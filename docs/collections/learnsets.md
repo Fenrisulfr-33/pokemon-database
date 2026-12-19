@@ -5,8 +5,8 @@ The moves each pokemon can learn, by game and learn method. Source:
 `key` is the pokedex or form entry's `key` (`learnsets.test.js` checks
 this).
 Uploaded by `npm run upsert:learnsets`. Schema:
-`src/pokemon/learnsets/schema.json`, checked with
-`npm run learnsets:validate`.
+`src/pokemon/learnsets/schema.json`, checked by
+`learnsets.test.js` (`npm test`).
 
 This is the join between pokemon and moves: it stores only ids, and the
 server fills in move details from `moves`.

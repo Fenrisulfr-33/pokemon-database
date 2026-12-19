@@ -11,7 +11,6 @@ src/pokemon
 │   ├──  upsert.js 		# The upsert function for that specific collection
 │   ├──  schema.json 	# The schema for the documents in the collection
 │   ├──  README.md		# Any information needed/specific for this collection
-│   ├──  validation.mjs	# A script to check all files in ./entries pass the schema.json
 │   ├──  [helpers].js 	# Helper files to perform specific functions on the data in ./entries
 ```
 
@@ -41,8 +40,7 @@ src/pokemon/
 │   ├── moves.schema.test.js # schema rejects malformed moves
 │   ├── README.md
 │   ├── schema.json
-│   ├── upsert.js
-│   └── validation.mjs    # npm run moves:validate
+│   └── upsert.js
 ├── pokedex/
 │   ├── dexes/
 │   │   ├── dexes_objects/   # 32 per-game/region dex JSON files (00_dex_map.js + 31 dex jsons)

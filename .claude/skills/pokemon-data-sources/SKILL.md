@@ -74,8 +74,8 @@ Read the file for the source you're using:
    the affected lines, keeps line endings, checks the JSON parses, then
    re-runs the check so applied rows drop out of the report.
 4. **Verify** as CLAUDE.md says: `npm test` (compare against
-   `docs/known-issues.md`; add no failures), the field's validate
-   script, and `git diff` touching only that field.
+   `docs/known-issues.md`; add no failures; it includes the schema
+   check), and `git diff` touching only that field.
 5. Record anything left unresolved in `docs/known-issues.md`.
 
 If both sources have reports for the same field, compare them against

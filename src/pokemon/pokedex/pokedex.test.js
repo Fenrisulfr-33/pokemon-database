@@ -1,4 +1,5 @@
 import readJsonDir from "#genericFunctions/files/readJsonDir.js";
+import validateEntries from "#genericFunctions/schemaValidation.mjs";
 import {
     ABILITIES_ENTRIES_DIR,
     EVOLUTIONS_ENTRIES_DIR,
@@ -37,8 +38,16 @@ import {
     findNameOriginBlankMeanings,
     findNullEggGroups,
 } from "#helpers/testHelpers.js";
+import schema from "./schema.json" with { type: "json" };
 
 const pokedexEntries = readJsonDir(POKEDEX_ENTRIES_DIR);
+
+describe("pokedex schema", () => {
+    test("every entry passes schema validation", () => {
+        const failures = validateEntries(schema, pokedexEntries);
+        expect(failures.map((failure) => failure.entry._id)).toEqual([]);
+    });
+});
 
 describe("pokedex gender", () => {
     test("pokemon that aren't genderless have no null male or female", () => {
